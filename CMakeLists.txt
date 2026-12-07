@@ -134,17 +134,6 @@ target_compile_definitions(${PROJECT_NAME} PRIVATE _USE_MATH_DEFINES)
 target_link_libraries(${PROJECT_NAME}
   ${PROJECT_NAME}_remote_control
   Eigen3::Eigen
-  rclcpp::rclcpp
-  rclcpp_components::component
-  ${visualization_msgs_TARGETS}
-  tf2::tf2
-  tf2_eigen::tf2_eigen
-  ${tf2_geometry_msgs_TARGETS}
-  ${sensor_msgs_TARGETS}
-  ${shape_msgs_TARGETS}
-  ${std_msgs_TARGETS}
-  ${trajectory_msgs_TARGETS}
-  eigen_stl_containers::eigen_stl_containers
 )
 
 # Library
@@ -154,13 +143,8 @@ add_library(${PROJECT_NAME}_imarker_simple SHARED
 target_compile_definitions(${PROJECT_NAME}_imarker_simple PRIVATE _USE_MATH_DEFINES)
 target_link_libraries(${PROJECT_NAME}_imarker_simple
   ${PROJECT_NAME}
-  rclcpp::rclcpp
   interactive_markers::interactive_markers
   ${geometry_msgs_TARGETS}
-  ${visualization_msgs_TARGETS}
-  ${sensor_msgs_TARGETS}
-  eigen_stl_containers::eigen_stl_containers
-  Eigen3::Eigen
 )
 
 # Demo executable
@@ -170,9 +154,7 @@ add_executable(${PROJECT_NAME}_demo
 target_compile_definitions(${PROJECT_NAME}_demo PRIVATE _USE_MATH_DEFINES)
 target_link_libraries(${PROJECT_NAME}_demo
   ${PROJECT_NAME}
-  rclcpp::rclcpp
   ${geometry_msgs_TARGETS}
-  ${std_msgs_TARGETS}
 )
 
 # Demo executable
@@ -219,22 +201,7 @@ install(DIRECTORY include/ DESTINATION include)
 install(DIRECTORY launch    DESTINATION share/${PROJECT_NAME})
 
 ament_export_targets(export_${PROJECT_NAME} HAS_LIBRARY_TARGET)
-ament_export_dependencies(geometry_msgs
-  shape_msgs
-  rclcpp
-  sensor_msgs
-  std_msgs
-  trajectory_msgs
-  visualization_msgs
-  eigen3_cmake_module
-  Eigen3
-  eigen_stl_containers
-  interactive_markers
-  rviz_common
-  rviz_rendering
-  rviz_default_plugins
-  rviz_ogre_vendor
-)
+ament_export_dependencies(geometry_msgs)
 ament_export_include_directories(include)
 ament_export_libraries(
   ${PROJECT_NAME}
@@ -255,7 +222,6 @@ if (BUILD_TESTING)
   target_compile_definitions(${PROJECT_NAME}_rvt_test PRIVATE _USE_MATH_DEFINES)
   target_link_libraries(${PROJECT_NAME}_rvt_test
     ${PROJECT_NAME}
-    rclcpp::rclcpp
   )
 endif()
 
