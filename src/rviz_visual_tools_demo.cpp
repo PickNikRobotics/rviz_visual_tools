@@ -422,7 +422,6 @@ public:
     double x_width = 0.15;
     double y_width = 0.05;
 
-    Eigen::Vector3d n;
     double a, b, c = 0, d;
     y += space_between_rows;
     double x_plane = 0, y_plane = y;
